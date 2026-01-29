@@ -30,4 +30,11 @@ section{
     width: 50%;
     padding: 15px;
     background-color: grey;
+    margin-bottom: 10px;
+}
+.btn-1{
+    width: 50%;
+    padding: 15px;
+    margin-top: 10px;
+    background-color: grey;
 }

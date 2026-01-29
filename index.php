@@ -1,62 +1,50 @@
-
 <?php
 session_start();
+
 function secrityInput($nameInput) {
     return trim(htmlspecialchars($nameInput));
 }
+
+function my_strlen($string) {
+    for ($i = 0; isset($string[$i]); $i++);
+    return $i;
+}
+
 $tab = array(
-     "bonjour",
+    "bonjour",
     "bonsoir",
     "mourtalla"
 );
 
-   
-$motTotal = " ";
-
-    if (isset($_POST['submit'])) {
-        $motTotal = secrityInput($_POST['ajouter']);
-    }
-        //comparer lettre avec un mot 
-        if (in_array($motTotal, $tab)) {
-        echo"Bravo ! le mot est $motTotal";
-        }else{
-        echo "vous avez perdu !";
-    }
-
-var_dump(strlen($motTotal));
-
-$nombreLettresAffichees = 2;
 
 if (!isset($_SESSION['mot_actuel']) || isset($_POST['nouveau_mot'])) {
     $_SESSION['mot_actuel'] = $tab[array_rand($tab)];
+    $_SESSION['tentatives'] = 3;
+    $_SESSION['gagne'] = false;
 }
 
 $motActuel = $_SESSION['mot_actuel'];
 
-  for ($i = 0; $i < strlen($motActuel); $i++) {
-    $lettre = $motActuel[$i];
+if (isset($_POST['submit'])) {
+    $motTotal = secrityInput($_POST['ajouter']);
     
-    if ($i < $nombreLettresAffichees) {
-        echo $lettre . " ";
+    
+    if (in_array($motTotal, $tab) && $motTotal == $motActuel) {
+        echo  " Bravo ! Le mot est : $motTotal";
+        $_SESSION['gagne'] = true;
     } else {
-        echo "_ ";
+        $_SESSION['tentatives'];
+        
+        if ($_SESSION['tentatives'] > 0) {
+            echo "Mauvais mot ! Il vous reste " . $_SESSION['tentatives'] . " tentative ";
+        } else {
+            echo " Vous avez perdu ! Le mot était : $motActue</p>";
+        }
     }
 }
-echo "<br/>";
 
-// foreach ($tab as $value) {
-//     for ($i=0; $i < strlen($value); $i++) { 
-//         echo "x";   
-//     }
-//     echo "</br>";
-// }
-
+$nombreLettresAffichees = 2;
 ?>
-
-
-
-
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -68,8 +56,12 @@ echo "<br/>";
 </head>
 <body>
     <section>
-        <?php
-            for ($i = 0; $i < strlen($motActuel); $i++) {
+        <h1>Devinez un mot</h1>
+        
+        
+        <div >
+            <?php
+            for ($i = 0; $i < my_strlen($motActuel); $i++) {
                 $lettre = $motActuel[$i];
                 
                 if ($i < $nombreLettresAffichees) {
@@ -78,14 +70,20 @@ echo "<br/>";
                     echo "_ ";
                 }
             }
-            echo "<br/>";
-        ?>
-        <h1>Devinez un mot</h1>
+            ?>
+        </div>
+        
+        
+        <?php if ($_SESSION['tentatives'] > 0 && !$_SESSION['gagne']): ?>
+            <form method="POST" action="">
+                <input type="text" name="ajouter" required>
+                <br/><br/>
+                <input class="btn" type="submit" name="submit" value="Envoyer">
+            </form>
+        <?php endif; ?>
+        
         <form method="POST" action="">
-            <input type="text" name="ajouter">
-                    <br/>
-            <input class="btn" type="submit" name="submit" value="envoyer">
-             <input type="submit" name="nouveau_mot" >Nouveau mot</button>
+            <input class="btn" type="submit" name="nouveau_mot" value="Nouveau mot">
         </form>
     </section>
 </body>
