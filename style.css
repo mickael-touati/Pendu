@@ -33,18 +33,77 @@ section{
 }
 
 /* PAGE ADMIN*/
-.formulaire_cadre {
-    background-color:wheat;
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    max-width: 400px;
-    margin: 3rem auto;
+.image_pendu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1; 
 }
 
-h2 {
+.formulaire_cadre {
+    background-color: rgba(255, 255, 255, 0.92); 
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    max-width: 800px;
+    margin: 3rem auto;
+    display: flex;
+    gap: 30px;
+}
+
+.formulaire_cadre h3 {
     text-align: center;
     margin-bottom: 1.5rem;
-    color: #2c3e50;
     font-size: 2rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.formulaire_cadre h4 {
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.formulaire_cadre .bouton {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 12px 30px;
+    background: rgb(40, 39, 39);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.bouton:hover {
+    background: #000;
+}
+
+.titre_admin h1 {
+    position: relative;
+    font-size: 3rem;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    color: rgb(255, 254, 254);
+}
+
+.col-gauche,
+.col-droite {
+    flex: 1;
+    min-width: 250px;
+}
+
+.col-gauche ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.col-gauche li {
+    padding: 8px;
+    background: rgba(240, 240, 240, 0.8);
+    margin: 4px 0;
+    border-radius: 6px;
 }

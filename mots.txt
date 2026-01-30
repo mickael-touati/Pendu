@@ -1,6 +1,4 @@
-eponge
 méduse
-krab
 bulle
 ananas
 plankton
@@ -9,5 +7,4 @@ jellyfish
 bikini
 sandy
 carre
-sandy
-rond
+eponge
