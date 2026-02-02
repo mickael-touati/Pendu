@@ -8,4 +8,3 @@ bikini
 sandy
 carre
 eponge
-class

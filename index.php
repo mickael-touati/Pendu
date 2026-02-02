@@ -110,6 +110,8 @@ if (isset($_POST['submit'])) {
             <form method="POST" action="">
                 <input type="text" name="ajouter" maxlength="1" required>
                 <br/><br/>
+
+                
                 <input class="btn" type="submit" name="submit" value="Envoyer">
             </form>
         <?php endif; ?>
