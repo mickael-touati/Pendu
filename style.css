@@ -3,35 +3,36 @@
     padding: 0;
     box-sizing: border-box;
 }
+.image_pendu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1; 
+}
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
 }
 
 h1 {
     text-align: center;
-    color: #2c3e50;
+    color: #fff;
     font-size: 2.5rem;
     margin-bottom: 2rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-h2 {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    color: #2c3e50;
-    font-size: 2rem;
-}
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);}
+/* PAGE ADMIN*/
 
 section {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    width: 100%;
+    min-height: 80vh;
+    width: 90%;
     max-width: 500px;
     margin: 0 auto;
     background: white;
@@ -45,7 +46,7 @@ section > div {
     font-weight: bold;
     letter-spacing: 10px;
     margin: 2rem 0;
-    color: #667eea;
+    color: #000;
     min-height: 80px;
     display: flex;
     align-items: center;
@@ -81,60 +82,18 @@ input[type="text"]:focus {
     transform: scale(1.02);
 }
 
-.btn,
-.btn-1,
-input[type="submit"] {
-    width: 100%;
-    max-width: 300px;
-    padding: 15px 30px;
-    border: none;
-    border-radius: 12px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+ .btn{
+    width: 50%;
+    padding: 15px;
+    background-color: grey;
+     background: #000;
+     color: #fff;
+     border-radius: 12px;
 }
-
-input[type="submit"] {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-}
-
-input[type="submit"]:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-}
-
-input[type="submit"]:active {
-    transform: translateY(0);
-}
-
-.btn {
-    background-color: #95a5a6;
-    color: white;
-    margin-bottom: 10px;
-}
-
 .btn:hover {
-    background-color: #7f8c8d;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background: #000;
 }
 
-.btn-1 {
-    background-color: #e74c3c;
-    color: white;
-    margin-top: 10px;
-}
-
-.btn-1:hover {
-    background-color: #c0392b;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
-}
 
 .formulaire_cadre {
     background: white;

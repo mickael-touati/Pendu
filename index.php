@@ -92,9 +92,12 @@ if (isset($_POST['submit'])) {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <section>
+        <img src="./images/arrire plan bob.jpg" alt="fond bob" class="image_pendu">
+        <?php
+            require_once 'navbar.html'
+        ?>
         <h1>Devinez un mot</h1>
-        
+    <section>
         <div>
             <?php
             for ($i=0; isset($_SESSION['mot_anonymiser'][$i]) ; $i++) { 
